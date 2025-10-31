@@ -1,0 +1,46 @@
+{
+    "version": 1,
+    "fileType": "FactMetaData",
+    "QGC.MetaData.Facts": [
+        {
+            "name": "mpptInputVoltage",
+            "shortDesc": "MPPT In V",
+            "type": "Double",
+            "units": "V",
+            "decimalPlaces": 2,
+            "default": 0
+        },
+        {
+            "name": "mpptInputCurrent",
+            "shortDesc": "MPPT In A",
+            "type": "Double",
+            "units": "A",
+            "decimalPlaces": 2,
+            "default": 0
+        },
+        {
+            "name": "mpptOutputVoltage",
+            "shortDesc": "MPPT Out V",
+            "type": "Double",
+            "units": "V",
+            "decimalPlaces": 2,
+            "default": 0
+        },
+        {
+            "name": "mpptOutputCurrent",
+            "shortDesc": "MPPT Out A",
+            "type": "Double",
+            "units": "A",
+            "decimalPlaces": 2,
+            "default": 0
+        },
+        {
+            "name": "mpptTimestamp",
+            "shortDesc": "MPPT Time",
+            "type": "Uint64",
+            "units": "us",
+            "decimalPlaces": 0,
+            "default": 0
+        }
+    ]
+}
