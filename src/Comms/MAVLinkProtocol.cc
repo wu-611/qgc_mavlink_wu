@@ -503,6 +503,15 @@ void MAVLinkProtocol::_handleMpptStatus(LinkInterface* link, mavlink_message_t& 
         mpptGroup->outputCurrent()->setRawValue(mppt_msg.output_current);
         mpptGroup->mpptTimestamp()->setRawValue(mppt_msg.timestamp);
 
+        // 2. 计算功率
+        double inputPower = mppt_msg.input_voltage * mppt_msg.input_current;
+        double outputPower = mppt_msg.output_voltage * mppt_msg.output_current;
+
+        // 3. 更新功率 Facts
+        mpptGroup->inputPower()->setRawValue(inputPower);
+        mpptGroup->outputPower()->setRawValue(outputPower);
+
+        // --- 修改结束 ---
     } else {
         qCWarning(MAVLinkProtocolLog) << "Vehicle" << vehicle->id() << "is missing MpptFactGroup or cast failed.";
     }

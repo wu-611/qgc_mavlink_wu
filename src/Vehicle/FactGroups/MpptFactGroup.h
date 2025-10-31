@@ -14,6 +14,11 @@ class MpptFactGroup : public FactGroup
     Q_PROPERTY(Fact* outputCurrent READ outputCurrent CONSTANT)
     Q_PROPERTY(Fact* mpptTimestamp READ mpptTimestamp CONSTANT)
 
+    // --- 在这里添加新的属性 ---
+    Q_PROPERTY(Fact* inputPower  READ inputPower  CONSTANT)
+    Q_PROPERTY(Fact* outputPower READ outputPower CONSTANT)
+    // --- 添加结束 ---
+
 public:
     MpptFactGroup(QObject* parent = nullptr);
 
@@ -24,12 +29,22 @@ public:
     Fact* outputCurrent() { return &_outputCurrentFact; }
     Fact* mpptTimestamp() { return &_timestampFact; }
 
+    // --- 在这里添加新的访问器 ---
+    Fact* inputPower()  { return &_inputPowerFact; }
+    Fact* outputPower() { return &_outputPowerFact; }
+    // --- 添加结束 ---
+
     // 声明静态 Fact 名称（在 .cc 文件中定义）
     static const char* _inputVoltageFactName;
     static const char* _inputCurrentFactName;
     static const char* _outputVoltageFactName;
     static const char* _outputCurrentFactName;
     static const char* _timestampFactName;
+    
+    // --- 在这里添加新的名称声明 ---
+    static const char* _inputPowerFactName;
+    static const char* _outputPowerFactName;
+    // --- 添加结束 ---
 
 private:
     // 像 TerrainFactGroup 一样，内联初始化 Fact 对象
@@ -39,4 +54,10 @@ private:
     Fact _outputVoltageFact = Fact(0, _outputVoltageFactName, FactMetaData::valueTypeDouble);
     Fact _outputCurrentFact = Fact(0, _outputCurrentFactName, FactMetaData::valueTypeDouble);
     Fact _timestampFact     = Fact(0, _timestampFactName,     FactMetaData::valueTypeUint64);
+
+    // --- 在这里添加新的成员变量 ---
+    Fact _inputPowerFact  = Fact(0, _inputPowerFactName,  FactMetaData::valueTypeDouble);
+    Fact _outputPowerFact = Fact(0, _outputPowerFactName, FactMetaData::valueTypeDouble);
+    // --- 添加结束 ---
+    
 };

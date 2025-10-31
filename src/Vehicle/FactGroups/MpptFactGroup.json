@@ -34,6 +34,24 @@
             "decimalPlaces": 2,
             "default": 0
         },
+        
+        {
+            "name": "mpptInputPower",
+            "shortDesc": "MPPT In P",
+            "type": "Double",
+            "units": "W",
+            "decimalPlaces": 2,
+            "default": 0
+        },
+        {
+            "name": "mpptOutputPower",
+            "shortDesc": "MPPT Out P",
+            "type": "Double",
+            "units": "W",
+            "decimalPlaces": 2,
+            "default": 0
+        },
+        
         {
             "name": "mpptTimestamp",
             "shortDesc": "MPPT Time",

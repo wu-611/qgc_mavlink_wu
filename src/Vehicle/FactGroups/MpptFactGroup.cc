@@ -10,6 +10,11 @@ const char* MpptFactGroup::_outputVoltageFactName = "mpptOutputVoltage";
 const char* MpptFactGroup::_outputCurrentFactName = "mpptOutputCurrent";
 const char* MpptFactGroup::_timestampFactName     = "mpptTimestamp";
 
+// --- 在这里添加新的名称定义 ---
+const char* MpptFactGroup::_inputPowerFactName  = "mpptInputPower";
+const char* MpptFactGroup::_outputPowerFactName = "mpptOutputPower";
+// --- 添加结束 ---
+
 MpptFactGroup::MpptFactGroup(QObject* parent)
     // 调用 FactGroup 的构造函数来加载 JSON 文件元数据
     // 注意资源路径 :/.../MpptFactGroup.json
@@ -22,6 +27,10 @@ MpptFactGroup::MpptFactGroup(QObject* parent)
     _addFact(&_outputVoltageFact);
     _addFact(&_outputCurrentFact);
     _addFact(&_timestampFact);
+    // --- 在这里添加新的 Fact 注册 ---
+    _addFact(&_inputPowerFact);
+    _addFact(&_outputPowerFact);
+    // --- 添加结束 ---
 
     // 不再需要在这里设置 ShortDescription 和 RawUnits (已由 JSON 加载)
 }
